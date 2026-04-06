@@ -1,0 +1,274 @@
+import { useState } from “react”;
+
+const GREEN = “#1B4332”;
+const GREEN2 = “#2D6A4F”;
+const MINT  = “#D8F3DC”;
+const WHITE = “#FFFFFF”;
+const GRAY  = “#6B7280”;
+const LIGHT = “#F9FAFB”;
+const BORDER= “#E5E7EB”;
+const GOLD  = “#F59E0B”;
+
+export default function App() {
+return (
+<div style={{ fontFamily: “‘Segoe UI’, system-ui, sans-serif”, color: “#111”, background: WHITE, margin: 0, padding: 0, overflowX: “hidden” }}>
+
+```
+  {/* BANNER */}
+  <div style={{ background: GREEN, color: WHITE, textAlign: "center", padding: "10px 16px", fontSize: 13 }}>
+    🚗 Same-day bookings · Open 8am–9pm daily · Greater Sydney
+  </div>
+
+  {/* NAV */}
+  <nav style={{ background: WHITE, borderBottom: `1px solid ${BORDER}`, padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 60, position: "sticky", top: 0, zIndex: 999, boxShadow: "0 1px 4px rgba(0,0,0,0.06)" }}>
+    <div style={{ fontWeight: 800, fontSize: 20, color: GREEN }}>ProCare</div>
+    <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+      <a href="tel:+61253024308" style={{ fontSize: 13, color: GRAY, textDecoration: "none", fontWeight: 500 }}>📞 Call</a>
+      <a href="#book" style={{ background: GREEN, color: WHITE, padding: "9px 18px", borderRadius: 8, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Book Now</a>
+    </div>
+  </nav>
+
+  {/* HERO */}
+  <div style={{ background: "#F0FDF4", padding: "52px 20px 44px" }}>
+    <div style={{ maxWidth: 600, margin: "0 auto", textAlign: "center" }}>
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: MINT, color: GREEN, fontSize: 12, fontWeight: 700, padding: "5px 14px", borderRadius: 100, marginBottom: 22 }}>
+        <span style={{ width: 7, height: 7, background: "#22C55E", borderRadius: "50%", display: "inline-block" }} />
+        Same-day available · Open now
+      </div>
+      <h1 style={{ fontSize: "clamp(30px, 7vw, 52px)", fontWeight: 900, color: GREEN, lineHeight: 1.1, marginBottom: 16, letterSpacing: -1 }}>
+        Mobile car detailing,<br />at your door.
+      </h1>
+      <p style={{ fontSize: 16, color: GRAY, lineHeight: 1.75, marginBottom: 32, maxWidth: 460, margin: "0 auto 32px" }}>
+        We come to your home, apartment, or office. No water or power needed from you — we bring everything.
+      </p>
+      <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+        <a href="#book" style={{ background: GREEN, color: WHITE, padding: "14px 30px", borderRadius: 8, fontWeight: 700, fontSize: 15, textDecoration: "none", display: "inline-block" }}>Book a Detail</a>
+        <a href="#services" style={{ background: WHITE, color: GREEN, padding: "14px 30px", borderRadius: 8, fontWeight: 600, fontSize: 15, textDecoration: "none", border: `2px solid ${GREEN}`, display: "inline-block" }}>See Prices</a>
+      </div>
+
+      <div style={{ display: "flex", justifyContent: "center", gap: 28, flexWrap: "wrap", marginTop: 40, paddingTop: 32, borderTop: `1px solid ${BORDER}` }}>
+        {[["5.0 ★", "Google Rating"], ["5+ yrs", "Experience"], ["100%", "Satisfaction"]].map(([v, l]) => (
+          <div key={l} style={{ textAlign: "center" }}>
+            <div style={{ fontWeight: 800, fontSize: 20, color: GREEN }}>{v}</div>
+            <div style={{ fontSize: 12, color: GRAY, marginTop: 3 }}>{l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {/* TRUST BAR */}
+  <div style={{ background: GREEN, padding: "14px 20px" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
+      {["🚗 We come to you", "💧 We bring water & power", "📅 Same-day booking", "🛡️ Clean Check Promise"].map(t => (
+        <div key={t} style={{ color: WHITE, fontSize: 13, fontWeight: 500, padding: "5px 14px", background: "rgba(255,255,255,0.12)", borderRadius: 100 }}>{t}</div>
+      ))}
+    </div>
+  </div>
+
+  {/* SERVICES */}
+  <div id="services" style={{ padding: "64px 20px", background: WHITE }}>
+    <div style={{ maxWidth: 960, margin: "0 auto" }}>
+      <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: GREEN2, textAlign: "center", marginBottom: 8 }}>Packages</p>
+      <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, color: GREEN, textAlign: "center", marginBottom: 10, letterSpacing: -0.5 }}>Choose your detail</h2>
+      <p style={{ color: GRAY, textAlign: "center", marginBottom: 44, fontSize: 15 }}>All done at your location. We bring all equipment, water & power.</p>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 20 }}>
+        {[
+          { emoji: "🚿", bg: "#ECFDF5", tag: "Quick", name: "Exterior Detail", price: "$75", desc: "Spotless outside — wheels to windows.", items: ["Hand wash & dry", "Tyre & rim clean", "Door jambs", "Window treatment"] },
+          { emoji: "🪑", bg: "#FFF7ED", tag: "Most Popular", name: "Interior Detail", price: "$200", desc: "Full cabin deep-clean and reset.", items: ["3-stage vacuum", "Full wipe-down", "Seat & carpet extraction", "Leather conditioning", "Plastic protectant"] },
+          { emoji: "✨", bg: "#EEF2FF", tag: "Best Results", name: "Premium Interior", price: "$250", desc: "Interior plus steam clean & stain removal.", items: ["All Interior inclusions", "Steam cleaning", "Stain removal", "Cabin refresh"] },
+        ].map(srv => (
+          <div key={srv.name} style={{ border: `1px solid ${BORDER}`, borderRadius: 16, overflow: "hidden", background: WHITE }}>
+            <div style={{ background: srv.bg, height: 150, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 54, position: "relative" }}>
+              {srv.emoji}
+              <span style={{ position: "absolute", top: 12, left: 12, background: GREEN, color: WHITE, fontSize: 11, fontWeight: 700, padding: "3px 10px", borderRadius: 100 }}>{srv.tag}</span>
+            </div>
+            <div style={{ padding: 22 }}>
+              <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 6 }}>{srv.name}</div>
+              <div style={{ color: GRAY, fontSize: 13, marginBottom: 16, lineHeight: 1.6 }}>{srv.desc}</div>
+              <div style={{ marginBottom: 20 }}>
+                {srv.items.map(it => (
+                  <div key={it} style={{ display: "flex", gap: 8, fontSize: 13, color: GRAY, marginBottom: 7 }}>
+                    <span style={{ color: GREEN2, fontWeight: 700 }}>✓</span>{it}
+                  </div>
+                ))}
+              </div>
+              <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: 18, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div>
+                  <div style={{ fontSize: 11, color: GRAY, marginBottom: 2 }}>From</div>
+                  <div style={{ fontSize: 28, fontWeight: 900, color: GREEN, lineHeight: 1 }}>{srv.price}</div>
+                  <div style={{ fontSize: 12, color: GRAY, marginTop: 4 }}>⏱ ~1.5–2 hrs</div>
+                </div>
+                <a href="#book" style={{ background: GREEN, color: WHITE, padding: "10px 20px", borderRadius: 8, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>Book</a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {/* HOW IT WORKS */}
+  <div style={{ background: LIGHT, padding: "64px 20px" }}>
+    <div style={{ maxWidth: 900, margin: "0 auto" }}>
+      <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: GREEN2, textAlign: "center", marginBottom: 8 }}>The Process</p>
+      <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, color: GREEN, textAlign: "center", marginBottom: 44, letterSpacing: -0.5 }}>How it works</h2>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 20 }}>
+        {[
+          { n: "1", emoji: "📦", title: "Pick a package", desc: "Exterior, interior, or premium." },
+          { n: "2", emoji: "📅", title: "Book a time", desc: "Same-day available, 8am–9pm every day." },
+          { n: "3", emoji: "🚐", title: "We come to you", desc: "We bring water, power, all equipment." },
+          { n: "4", emoji: "✅", title: "Quality check", desc: "Alex inspects everything before leaving." },
+        ].map(step => (
+          <div key={step.n} style={{ background: WHITE, border: `1px solid ${BORDER}`, borderRadius: 14, padding: 24, textAlign: "center" }}>
+            <div style={{ width: 42, height: 42, borderRadius: "50%", background: MINT, color: GREEN, fontWeight: 900, fontSize: 17, display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>{step.n}</div>
+            <div style={{ fontSize: 26, marginBottom: 10 }}>{step.emoji}</div>
+            <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 6 }}>{step.title}</div>
+            <div style={{ fontSize: 13, color: GRAY, lineHeight: 1.65 }}>{step.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {/* GUARANTEE */}
+  <div style={{ background: GREEN, padding: "64px 20px" }}>
+    <div style={{ maxWidth: 820, margin: "0 auto", textAlign: "center" }}>
+      <div style={{ fontSize: 44, marginBottom: 16 }}>🛡️</div>
+      <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: "#86EFAC", marginBottom: 10 }}>Our Promise</p>
+      <h2 style={{ fontSize: "clamp(24px, 4vw, 38px)", fontWeight: 800, color: WHITE, marginBottom: 16, letterSpacing: -0.5 }}>The Clean Check Promise</h2>
+      <p style={{ color: "rgba(255,255,255,0.75)", fontSize: 15, lineHeight: 1.8, maxWidth: 520, margin: "0 auto 40px" }}>
+        If anything is missed, send us a photo within 24 hours and we'll come straight back — no arguing, no hassle. That's Alex's personal guarantee.
+      </p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14, textAlign: "left", marginBottom: 40 }}>
+        {[
+          { icon: "✅", title: "100% satisfaction", desc: "We don't leave until you're happy." },
+          { icon: "📸", title: "24hr return policy", desc: "Photo us → we come back, free." },
+          { icon: "🤝", title: "No hassle policy", desc: "We just make it right. Full stop." },
+          { icon: "🔍", title: "Pre-leave inspection", desc: "Alex checks everything before going." },
+        ].map(p => (
+          <div key={p.title} style={{ background: "rgba(255,255,255,0.1)", borderRadius: 12, padding: "18px 16px" }}>
+            <div style={{ fontSize: 22, marginBottom: 8 }}>{p.icon}</div>
+            <div style={{ color: WHITE, fontWeight: 700, fontSize: 14, marginBottom: 5 }}>{p.title}</div>
+            <div style={{ color: "rgba(255,255,255,0.65)", fontSize: 13, lineHeight: 1.6 }}>{p.desc}</div>
+          </div>
+        ))}
+      </div>
+      <a href="#book" style={{ background: WHITE, color: GREEN, padding: "14px 32px", borderRadius: 8, fontWeight: 700, fontSize: 15, textDecoration: "none", display: "inline-block" }}>Book with Confidence</a>
+    </div>
+  </div>
+
+  {/* WHY US */}
+  <div style={{ background: WHITE, padding: "64px 20px" }}>
+    <div style={{ maxWidth: 900, margin: "0 auto" }}>
+      <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: GREEN2, textAlign: "center", marginBottom: 8 }}>Why Pro Care</p>
+      <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, color: GREEN, textAlign: "center", marginBottom: 10, letterSpacing: -0.5 }}>Built for busy Sydneysiders</h2>
+      <p style={{ color: GRAY, textAlign: "center", marginBottom: 44, fontSize: 15 }}>No time to drive to a workshop and wait? That's exactly why we exist.</p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 18 }}>
+        {[
+          { icon: "📍", title: "Truly mobile", desc: "Home, apartment, office, street — wherever your car is." },
+          { icon: "💧", title: "Self-sufficient", desc: "We bring our own water and power. Zero setup from you." },
+          { icon: "⚡", title: "Same-day service", desc: "Open 8am–9pm every day. Need it done today? Done." },
+          { icon: "💰", title: "Fair pricing", desc: "Professional results from $75. No workshop overhead." },
+        ].map(w => (
+          <div key={w.title} style={{ border: `1px solid ${BORDER}`, borderRadius: 14, padding: 24, textAlign: "center" }}>
+            <div style={{ fontSize: 30, marginBottom: 12 }}>{w.icon}</div>
+            <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 8 }}>{w.title}</div>
+            <div style={{ color: GRAY, fontSize: 13, lineHeight: 1.65 }}>{w.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {/* REVIEWS */}
+  <div style={{ background: LIGHT, padding: "64px 20px" }}>
+    <div style={{ maxWidth: 960, margin: "0 auto" }}>
+      <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: GREEN2, textAlign: "center", marginBottom: 8 }}>Reviews</p>
+      <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, color: GREEN, textAlign: "center", marginBottom: 8, letterSpacing: -0.5 }}>What customers say</h2>
+      <p style={{ color: GOLD, textAlign: "center", marginBottom: 44, fontSize: 18, letterSpacing: 2 }}>★★★★★ 5.0 on Google</p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 18 }}>
+        {[
+          { i: "S", c: GREEN, name: "Sarah M.", loc: "Interior · Darlington", text: "Alex transformed my car's interior — it smelled brand new. Came to my apartment building, zero hassle. Incredible service." },
+          { i: "J", c: "#2563EB", name: "James T.", loc: "Exterior · Newtown", text: "Booked same-day, showed up right on time, absolutely spotless result. Will definitely be booking regularly." },
+          { i: "P", c: "#7C3AED", name: "Priya K.", loc: "Premium Interior · Surry Hills", text: "Skeptical about mobile being as good as a workshop. I was completely wrong. Worth every cent." },
+        ].map(r => (
+          <div key={r.name} style={{ background: WHITE, border: `1px solid ${BORDER}`, borderRadius: 14, padding: 24 }}>
+            <div style={{ color: GOLD, fontSize: 15, letterSpacing: 3, marginBottom: 14 }}>★★★★★</div>
+            <p style={{ fontSize: 14, color: "#374151", lineHeight: 1.75, marginBottom: 20, fontStyle: "italic" }}>"{r.text}"</p>
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{ width: 38, height: 38, borderRadius: "50%", background: r.c, color: WHITE, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 15, flexShrink: 0 }}>{r.i}</div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: 14 }}>{r.name}</div>
+                <div style={{ fontSize: 12, color: GRAY }}>{r.loc}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {/* BOOK CTA */}
+  <div id="book" style={{ background: "#F0FDF4", padding: "64px 20px", textAlign: "center" }}>
+    <div style={{ maxWidth: 580, margin: "0 auto" }}>
+      <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", color: GREEN2, marginBottom: 8 }}>Ready?</p>
+      <h2 style={{ fontSize: "clamp(26px, 4vw, 38px)", fontWeight: 800, color: GREEN, marginBottom: 14, letterSpacing: -0.5 }}>Get your car detailed today</h2>
+      <p style={{ color: GRAY, marginBottom: 32, fontSize: 15, lineHeight: 1.7 }}>Same-day slots available. Call us or book online — we handle the rest.</p>
+      <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginBottom: 44 }}>
+        <a href="#" style={{ background: GREEN, color: WHITE, padding: "14px 32px", borderRadius: 8, fontWeight: 700, fontSize: 15, textDecoration: "none" }}>Book Online</a>
+        <a href="tel:+61253024308" style={{ background: WHITE, color: GREEN, padding: "14px 32px", borderRadius: 8, fontWeight: 700, fontSize: 15, textDecoration: "none", border: `2px solid ${GREEN}` }}>📞 Call Now</a>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 20, borderTop: `1px solid ${BORDER}`, paddingTop: 36 }}>
+        {[["Phone", "+61 2 5302 4308"], ["Hours", "8am–9pm Daily"], ["Area", "Greater Sydney"], ["Base", "Darlington NSW"]].map(([l, v]) => (
+          <div key={l}>
+            <div style={{ fontSize: 11, color: GRAY, textTransform: "uppercase", letterSpacing: 1, marginBottom: 5 }}>{l}</div>
+            <div style={{ fontWeight: 700, fontSize: 13, color: GREEN }}>{v}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {/* FOOTER */}
+  <div style={{ background: GREEN, padding: "52px 20px 28px" }}>
+    <div style={{ maxWidth: 960, margin: "0 auto" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 36, marginBottom: 40, paddingBottom: 40, borderBottom: "1px solid rgba(255,255,255,0.12)" }}>
+        <div>
+          <div style={{ fontWeight: 900, fontSize: 22, color: WHITE, marginBottom: 12 }}>ProCare</div>
+          <p style={{ color: "rgba(255,255,255,0.65)", fontSize: 13, lineHeight: 1.8, marginBottom: 18 }}>Sydney's mobile car detailing. We bring everything to you.</p>
+          <div style={{ color: "rgba(255,255,255,0.65)", fontSize: 13, lineHeight: 2.2 }}>
+            <div>📞 +61 2 5302 4308</div>
+            <div>📍 Darlington NSW 2008</div>
+            <div>🕒 8:00 AM – 9:00 PM Daily</div>
+          </div>
+        </div>
+        <div>
+          <div style={{ fontWeight: 700, fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.45)", marginBottom: 18 }}>Services</div>
+          {["Exterior Detail — $75", "Interior Detail — $200", "Premium Interior — $250"].map(l => (
+            <div key={l} style={{ fontSize: 14, color: "rgba(255,255,255,0.75)", marginBottom: 12 }}>{l}</div>
+          ))}
+        </div>
+        <div>
+          <div style={{ fontWeight: 700, fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.45)", marginBottom: 18 }}>Company</div>
+          {["About Alex", "Our Promise", "Reviews", "Contact"].map(l => (
+            <div key={l} style={{ fontSize: 14, color: "rgba(255,255,255,0.75)", marginBottom: 12 }}>{l}</div>
+          ))}
+        </div>
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10, fontSize: 12, color: "rgba(255,255,255,0.4)" }}>
+        <span>© 2025 Pro Care Mobile Auto Detailing</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <span style={{ width: 7, height: 7, background: "#22C55E", borderRadius: "50%", display: "inline-block" }} />
+          Open now · 8am–9pm
+        </span>
+      </div>
+    </div>
+  </div>
+
+</div>
+```
+
+);
+}
